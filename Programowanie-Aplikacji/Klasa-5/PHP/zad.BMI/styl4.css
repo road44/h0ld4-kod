@@ -51,6 +51,12 @@ table {
 	border: 1px dashed yellow;
 }
 
+footer {
+	background-color: #4b0082;
+	color: white;
+	padding: 40px;
+}
+
 tr:hover {
 	background-color: #9370db;
 	color: yellow;

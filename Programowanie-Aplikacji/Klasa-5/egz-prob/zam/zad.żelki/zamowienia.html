@@ -73,6 +73,13 @@
                 document.querySelector('#paragraf').innerHTML = `Twoje zamówienie to cukierek inny`;
             }
 
+            let kolor = document.querySelector("#kolor")
+            let r = document.querySelector("#r").value
+            let g = document.querySelector("#g").value
+            let b = document.querySelector("#b").value
+
+            kolor.style.backgroundColor = `rgb(${r},${g},${b})`
+
 
         }
     </script>

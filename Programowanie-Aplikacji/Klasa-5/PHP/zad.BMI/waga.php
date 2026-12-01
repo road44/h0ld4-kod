@@ -24,7 +24,7 @@
         </aside>
         <section>
             <h1>Podaj dane</h1>
-            <form action="<?php echo $_server["PHP_SELF"] ?>" method="POST">
+            <form action="<?php echo $_SERVER["PHP_SELF"] ?>" method="POST">
                 Waga:
                 <input type="number" name="waga"> <br>
                 Wzrost [cm]: <input type="number" name="wzrost"> <br>
@@ -42,30 +42,49 @@
                     $bmi = ($waga / ($wzrost * $wzrost)) * 10000;
                     echo "Twoja waga: $waga; Twój Wzrost: $wzrost. <br> BMI wynosi: $bmi.";
                 }
+
+
+                if ($bmi <= 18) {
+                    $przedzial = 1;
+                } else if ($bmi > 18 && $bmi <= 25) {
+                    $przedzial = 2;
+                } else if ($bmi > 25 && $bmi <= 30) {
+                    $przedzial = 3;
+                } else if ($bmi > 30 && $bmi <= 100) {
+                    $przedzial = 4;
+                } else {
+                    echo "<br>Źle";
+                }
+
+                $data = date('Y-m-d');
+                // echo "<br>$data";
+            
+                $pyt1 = "INSERT INTO wynik (bmi_id,data_pomiaru,wynik) values ($przedzial,current_date(),$bmi);";
+                $odp1 = mysqli_query($link, $pyt1);
             }
-
-            if ($bmi <= 18) {
-                $przedzial = 1;
-            } else if ($bmi > 18 && $bmi <= 25) {
-                $przedzial = 2;
-            } else if ($bmi > 25 && $bmi <= 30) {
-                $przedzial = 3;
-            } else if ($bmi > 30 && $bmi <= 100) {
-                $przedzial = 4;
-            } else {
-                echo "<br>Źle";
-            }
-
-            $data = date('Y-m-d');
-            echo "<br>$data";
-
-
-
             ?>
         </section>
     </div>
+
     <main>
-        <!-- skrypt -->
+        <table>
+            <tr>
+                <th>lp.</th>
+                <th>interpretacaja</th>
+                <th>zaczyna sie od....</th>
+            </tr>
+            <?php
+
+            $pyt2 = "select id,informacja, wart_min from bmi;";
+            $odp2 = mysqli_query($link, $pyt2);
+
+            while ($row = mysqli_fetch_row($odp2)) {
+                echo "<tr><td>$row[0]</td><td>$row[1]</td><td>$row[2]</td></tr>";
+            }
+            mysqli_close($link);
+            ?>
+
+        </table>
     </main>
     <footer>autor: 88855544477
         <a href="#">Wynik działania kwerendy 2</a>
