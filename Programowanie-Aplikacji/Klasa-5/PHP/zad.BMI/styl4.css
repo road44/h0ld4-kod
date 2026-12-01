@@ -1,0 +1,57 @@
+body {
+	font-family: Helvetica;
+	background-color: #ffe4b5;
+}
+
+header {
+	display: flex;
+	flex-direction: row;
+	height: 100px;
+}
+#baner {
+	background-color: #4b0082;
+	color: white;
+	text-align: center;
+	width: 75%;
+	font-size: 150%;
+}
+#logo {
+	width: 25%;
+}
+
+#gora {
+	display: flex;
+	flex-direction: row;
+	height: 300px;
+}
+
+aside {
+	width: 45%;
+}
+
+section {
+	width: 55%;
+	text-align: center;
+}
+
+main {
+	background-color: #4b0082;
+	color: white;
+	padding: 60px;
+}
+
+form {
+	margin: 40px;
+}
+
+table {
+	color: white;
+	text-align: center;
+	width: 90%;
+	border: 1px dashed yellow;
+}
+
+tr:hover {
+	background-color: #9370db;
+	color: yellow;
+}
