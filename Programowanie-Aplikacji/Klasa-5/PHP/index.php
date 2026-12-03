@@ -13,6 +13,7 @@
         <li><a href="zad_restauracja/#">Strona 1</a></li>
         <li><a href="ryby/index.php">Ryby</a></li>
         <li><a href="zad.BMI/waga.php">zadanie bmi</a></li>
+        <li><a href="zad.salon_kosmetyczny/index.html">Kosmetyczka</a></li>
     </ul>
 </body>
 
