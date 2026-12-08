@@ -4,11 +4,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Salon Kosmetyczny</title>
+    <link rel="stylesheet" href="styl7.css">
 </head>
 
 <body>
+    <main>
+        <aside>
+            <div id="oferta">
+                <h2>Nasza Oferta</h2>
+                <ol>
+                    <li><a href="twarz.html">Oczyszczanie twarzy</a>
+                        <ul>
+                            <li>Peeling</li>
+                            <li>Maska</li>
+                        </ul>
+                    </li>
+                    <li>Masaż</li>
+                    <li>Makijaż</li>
+                </ol>
+                <a href="index.html" id="odsylacz">Strona główna</a>
+            </div>
+            <div id="zdjecie">
+                <img src="pliki/obraz1.jpg" alt="personel">
+            </div>
+        </aside>
 
+        <div id="prawe">
+
+            <section id="gora">
+                <h1>Usługi kosmetyczne</h1>
+            </section>
+            <section id="dol">
+                <h3>Kalkulator ceny wizyty</h3>
+                <input type="checkbox" name="zabieg" value="peeling" id="peeling"> peeling <br>
+                <input type="checkbox" name="zabieg" value="Maska" id="maska">Maska<br>
+                <input type="checkbox" name="zabieg" value="Masaż twarzy" id="masaz"> Masaż twarzy<br>
+                <input type="checkbox" name="zabieg" value="Makijaż" id="makijaz"> Makijaż<br>
+                <input type="button" value="Oblicz cene" onclick="oblicz()">
+                <p id="info"></p>
+            </section>
+        </div>
+        </div>
+    </main>
+    <footer>
+        <p>Autor: Hołda</p>
+    </footer>
+    <script>
+        function oblicz() {
+            let pobrane1 = document.querySelector('#peeling')
+            let pobrane2 = document.querySelector('#maska')
+            let pobrane3 = document.querySelector('#masaz')
+            let pobrane4 = document.querySelector('#makijaz')
+            let cena = 0
+
+            if (pobrane1.checked) {
+                cena += 45
+            } if (pobrane2.checked) {
+                cena += 30
+            } if (pobrane3.checked) {
+                cena += 20
+            } if (pobrane4.checked) {
+                cena += 50
+            }
+
+            console.log(cena);
+            document.querySelector('#info').innerHTML = `Cena zabiegów: ${cena}.`
+        }
+
+    </script>
 </body>
 
 </html>

@@ -1,0 +1,6 @@
+  <h3>Kalkulator ceny wizyty</h3>
+                <input type="checkbox" name="zabieg" id="" value="peeling" id="peeling"> peeling <br>
+                <input type="checkbox" name="zabieg" id="" value="Maska" id="maska">Maska<br>
+                <input type="checkbox" name="zabieg" id="" value="Masaż twarzy" id="masaz"> Masaż twarzy<br>
+                <input type="checkbox" name="zabieg" id="" value="Makijaż" id="makijaz"> Makijaż<br>
+                <input type="button" value="Oblicz cene" onclick="oblicz()">

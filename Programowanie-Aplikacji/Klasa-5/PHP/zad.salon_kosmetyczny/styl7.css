@@ -1,0 +1,71 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	/* padding: 0; */
+	font-family: 'Cambria';
+}
+
+aside {
+	display: flex;
+	flex-direction: column;
+	background-color: #e1bee7;
+	width: 25%;
+}
+main {
+	display: flex;
+	flex-direction: row;
+}
+#prawe {
+	display: flex;
+	flex-direction: column;
+	width: 75%;
+	font-size: 170%;
+	text-align: center;
+}
+
+#gora {
+	background-color: #9c64a6;
+	color: white;
+	height: 150px;
+	letter-spacing: 5px;
+}
+
+#dol {
+	color: indigo;
+	height: 580px;
+}
+footer {
+	background-color: #9c64a6;
+	color: white;
+	padding: 10px;
+}
+h2 {
+	text-align: center;
+}
+ul {
+	list-style-type: circle;
+}
+
+img {
+	padding: 4px;
+	margin: 15px;
+}
+img:hover {
+	padding: 3px;
+	border: 1px dashed indigo;
+}
+
+#odsylacz {
+	padding: 25px;
+}
+
+#oferta {
+	display: flex;
+	flex-direction: column;
+}
+
+#zdjecie {
+	display: flex;
+	flex-direction: column;
+	/* margin-top: 110px; */
+}
