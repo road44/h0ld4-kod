@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styl2.css">
+</head>
+
+<body>
+    <header>
+        <h1>Formatowanie dokumentów HTML</h1>
+    </header>
+    <div id="gora">
+        <section class="lewa">
+            <h2>Przykład listy - hobby</h2>
+            <ul>
+                <li>muzyka</li>
+                <li>turystyka</li>
+                <ol>
+                    <li>góry</li>
+                    <li>jeziora</li>
+                    <li>na rowerze</li>
+                </ol>
+                <li>ksiązki</li>
+            </ul>
+        </section>
+        <section class="srodek">
+            <h2>Przykład tabeli - rozkład dnia</h2>
+            <table>
+                <tr>
+                    <th>Pora dnia</th>
+                    <th>obowiązki</th>
+                </tr>
+                <tr>
+                    <td>rano</td>
+                    <td>nauka</td>
+                </tr>
+                <tr>
+                    <td>popołudnie</td>
+                    <td rowspan="2">moje hobby</td>
+                </tr>
+            </table>
+        </section>
+        <section class="prawa">
+            <img src="tekst.jpg" alt="technologia wev">
+        </section>
+    </div>
+    <main>
+        <p>Podaj rozmiar w procentach: </p> <input type="number" id="rozmiar">%
+        <p>
+            <select id="styl">
+                <option value="prosty">Prosty</option>
+                <option value="kursywa">Kursywa</option>
+            </select>
+        </p>
+        <p>Jakim kolorem sformatować tekst? Wybierz przycisk</p>
+        <input id="red" onclick="red()" type="button">
+        <input id="green" onclick="green()" type="button">
+        <input id="blue" onclick="blue()" type="button">
+        <p id="info">To jest przykład paragrafu, który może być dowolnie formatowany przez JavaSrcipt</p>
+    </main>
+    <footer>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, laborum.</p>
+        <a href="http://foramtowanie.pl" target="_blank">Odwieź także</a>
+    </footer>
+
+    <script>
+        let paragraf = document.querySelector('#info')
+        function red() {
+            let styl = document.querySelector('#styl').value
+            let rozmiar = document.querySelector('#rozmiar').value
+            paragraf.style.color = 'red'
+            if (styl == "kursywa") {
+                paragraf.style.fontStyle = "Italic"
+            }
+            else {
+                paragraf.style.fontStyle = "Normal"
+            }
+            paragraf.style.fontSize = parseInt(rozmiar) + "%"
+
+
+        }
+        function green() {
+            let rozmiar = document.querySelector('#rozmiar').value
+            paragraf.style.color = 'green'
+            if (styl == "kursywa") {
+                paragraf.style.fontStyle = "Italic"
+            }
+            else {
+                paragraf.style.fontStyle = "Normal"
+            }
+            paragraf.style.fontSize = parseInt(rozmiar) + "%"
+
+        }
+        function blue() {
+            let rozmiar = document.querySelector('#rozmiar').value
+            paragraf.style.color = 'blue'
+            if (styl == "kursywa") {
+                paragraf.style.fontStyle = "Italic"
+            }
+            else {
+                paragraf.style.fontStyle = "Normal"
+            }
+            paragraf.style.fontSize = parseInt(rozmiar) + "%"
+
+        }
+    </script>
+</body>
+
+</html>

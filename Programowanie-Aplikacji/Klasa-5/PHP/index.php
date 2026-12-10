@@ -15,6 +15,7 @@
         <li><a href="zad.BMI/waga.php">zadanie bmi</a></li>
         <li><a href="zad.salon_kosmetyczny/index.html">Kosmetyczka</a></li>
         <li><a href="zad.mieszalnia_farb/index.php">mieszalnia_farb</a></li>
+        <li><a href="zad.antyki/pliki5/index.php">antyki</a></li>
     </ul>
 </body>
 
