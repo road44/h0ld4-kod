@@ -1,6 +1,5 @@
 /* * {
 	padding: 0;
-	margin: 0;
 	box-sizing: border-box;
 } */
 
@@ -8,6 +7,7 @@ body {
 	font-family: 'Georgia';
 	text-align: center;
 	background-color: lightsteelblue;
+	margin: 0;
 }
 form {
 	padding-top: 20px;
