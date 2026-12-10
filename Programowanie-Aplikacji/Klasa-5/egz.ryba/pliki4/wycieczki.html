@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biuro turystyczne</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+
+<body>
+    <header>
+        <h1>
+            Rezerwacje wycieczek
+        </h1>
+    </header>
+    <main>
+        <!-- <div id="porzadek"> -->
+        <nav>
+            <input type="button" class="przycisk" id="przycisk1" value="Uczestnik" onclick="uczestnik()">
+            <input type="button" class="przycisk" id="przycisk2" value="Rezerwacja" onclick="rezerwacje()">
+        </nav>
+        <div id="sekcje">
+            <section id="lewa">
+                <h2>Dane klienta</h2>
+                <img src="osoba.png" alt="Klient"> <br>
+                <label for="imie">Imie</label> <input class="kontrola1" type="text" id="imie"> <br>
+                <label for="nazwisko">Nazwisko</label> <input class="kontrola1" id="nazwisko" type="text">
+                <p><a href="wycieczki.html">Do strony głównej</a></p>
+            </section>
+            <section id="prawa">
+                <h2>Dane rezerwacji</h2>
+                <span onclick="wstecz()">&laquo;</span>
+                <img src="1.jpg" id="zmiana" alt="Barcelona">
+                <span onclick="przod()">&raquo;</span>
+                <h4 id="w_n">Barcelona</h4>
+                <label for="ilosc">Liczba osób</label> <input class="kontrola2" type="number" id="ilosc" min="1" max="4"
+                    value="2" disabled> <br>
+                <label for="wylot">Miejsce wylotu</label>
+                <select class="kontrola2" id="wylot" disabled>
+                    <option value="Warszawa">Warszawa</option>
+                    <option value="Kraków">Kraków</option>
+                    <option value="Wrocław">Wrocław</option>
+                </select> <br>
+                <input type="radio" name="sniadanie" id="sniadanie" class="kontrola2" disabled checked>Śniadania
+                <input type="radio" name="sniadanie" id="sniadanie" class="kontrola2" disabled> Śniadania i
+                obiadokolacje
+                <input type="radio" name="sniadanie" id="sniadanie" class="kontrola2" disabled> All inclusive <br>
+                <input type="button" class="przycisk" value="Sprawdź cene">
+
+            </section>
+            <aside>
+                <img src="1.jpg" alt="wycieczeki" id="o_bok">
+                <img src="2.jpg" alt="wycieczeki" id="o_bok">
+                <img src="3.jpg" alt="wycieczeki" id="o_bok">
+                <img src="1.jpg" alt="wycieczeki" id="o_bok">
+                <img src="2.jpg" alt="wycieczeki" id="o_bok">
+                <img src="3.jpg" alt="wycieczeki" id="o_bok">
+                <img src="1.jpg" alt="wycieczeki" id="o_bok">
+                <img src="2.jpg" alt="wycieczeki" id="o_bok">
+                <img src="3.jpg" alt="wycieczeki" id="o_bok">
+            </aside>
+        </div>
+        <!-- </div> -->
+    </main>
+    <footer>
+        <p>Autor strony:
+            <em>
+                Hołda
+            </em>
+        </p>
+    </footer>
+
+    <script>
+        let uczestnikP = document.querySelector('#przycisk1')
+        let rezerwacjeP = document.querySelector('#przycisk2')
+        let kontrolka1 = document.querySelectorAll('.kontrola1')
+        let kontrolka2 = document.querySelectorAll('.kontrola2')
+        let miejsce = document.querySelector('#w_n')
+        // let kontrolka2 = document.querySelectorAll(".kontrola2")
+        let zdj1 = document.querySelector('#zmiana')
+        // console.log(zdj1);
+        uczestnikP.style.backgroundColor = "dodgerblue"
+
+        function uczestnik() {
+            uczestnikP.style.backgroundColor = "dodgerblue"
+            rezerwacjeP.style.backgroundColor = "skyBlue"
+
+            kontrolka1.forEach((pole) => {
+                pole.disabled = false;
+            });
+            kontrolka2.forEach((pole) => {
+                pole.disabled = true;
+            });
+        }
+        function rezerwacje() {
+            rezerwacjeP.style.backgroundColor = "dodgerblue"
+            uczestnikP.style.backgroundColor = "skyBlue"
+
+            kontrolka1.forEach((pole) => {
+                pole.disabled = true;
+            });
+            kontrolka2.forEach((pole) => {
+                pole.disabled = false;
+            });
+
+        }
+
+        function wstecz() {
+            if (miejsce.innerHTML == 'Barcelona') {
+                miejsce.innerHTML = 'Londyn'
+                zdj1.src = '3.jpg'
+            }
+            else if (miejsce.innerHTML == 'Londyn') {
+                miejsce.innerHTML = "Rzym"
+                zdj1.src = '2.jpg'
+            } else if (miejsce.innerHTML == "Rzym") {
+                miejsce.innerHTML = 'Barcelona'
+                zdj1.src = '1.jpg'
+
+            }
+
+        }
+
+        function przod() {
+            if (miejsce.innerHTML == "Barcelona") {
+                miejsce.innerHTML = "Rzym"
+                zdj1.src = '2.jpg'
+            } else if (miejsce.innerHTML == "Rzym") {
+                miejsce.innerHTML = "Londyn"
+                zdj1.src = '3.jpg'
+            } else {
+                miejsce.innerHTML = "Barcelona"
+                zdj1.src = '1.jpg'
+            }
+        }
+    </script>
+</body>
+
+</html>
