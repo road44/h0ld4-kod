@@ -69,7 +69,41 @@
     <script>
         let paragraf = document.querySelector('#info')
         function red() {
+            let styl = document.querySelector('#styl').value
             let rozmiar = document.querySelector('#rozmiar').value
+            paragraf.style.color = 'red'
+            if (styl == "kursywa") {
+                paragraf.style.fontStyle = "Italic"
+            }
+            else {
+                paragraf.style.fontStyle = "Normal"
+            }
+            paragraf.style.fontSize = parseInt(rozmiar) + "%"
+
+
+        }
+        function green() {
+            let rozmiar = document.querySelector('#rozmiar').value
+            paragraf.style.color = 'green'
+            if (styl == "kursywa") {
+                paragraf.style.fontStyle = "Italic"
+            }
+            else {
+                paragraf.style.fontStyle = "Normal"
+            }
+            paragraf.style.fontSize = parseInt(rozmiar) + "%"
+
+        }
+        function blue() {
+            let rozmiar = document.querySelector('#rozmiar').value
+            paragraf.style.color = 'blue'
+            if (styl == "kursywa") {
+                paragraf.style.fontStyle = "Italic"
+            }
+            else {
+                paragraf.style.fontStyle = "Normal"
+            }
+            paragraf.style.fontSize = parseInt(rozmiar) + "%"
 
         }
     </script>
